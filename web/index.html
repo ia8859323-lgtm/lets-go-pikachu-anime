@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="लेट्स गो पिकाचू! 2D HD ऐनिमे एडिशन — क्रिस्टल-क्लियर ऐनिमे ग्राफ़िक्स और क्लासिक GBA स्टाइल पोकेमॉन बैटल गेम।" />
+  <title>लेट्स गो पिकाचू! | ऐनिमे एडिशन</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23fff' stroke='%231e1826' stroke-width='5'/%3E%3Cpath d='M4 32a28 28 0 0 1 56 0z' fill='%23ee3038' stroke='%231e1826' stroke-width='5'/%3E%3Cpath d='M4 32h56' stroke='%231e1826' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff' stroke='%231e1826' stroke-width='4.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <main class="stage-shell">
+    <div class="game-stage" id="gameStage" role="application" aria-label="Let's Go Pikachu Anime Edition">
+
+      <!-- Global utility controls (Language HI/EN + Audio toggle) -->
+      <div class="top-controls">
+        <button type="button" class="pill-btn" id="langBtn" aria-label="Switch language">EN</button>
+        <button type="button" class="pill-btn" id="muteBtn" aria-label="Toggle audio">🔊</button>
+      </div>
+
+      <!-- ================= 1. TITLE SCENE ================= -->
+      <section class="scene active" id="sceneTitle" aria-label="Title screen">
+        <img id="bgTitle" class="scene-bg" alt="" />
+        <div class="title-content">
+          <div class="title-hero-left">
+            <span class="anime-badge-sub" id="titleSub">ऐनिमे एडिशन · 2D HD</span>
+            <h1 class="title-logo" id="titleLogo">लेट्स गो पिकाचू!</h1>
+            <p class="title-tagline" id="titleTagline">क्रिस्टल-क्लियर ऐनिमे ग्राफ़िक्स · असली GBA स्टाइल बैटल</p>
+            <div class="title-actions">
+              <button type="button" class="btn-primary" id="btnStart">एडवेंचर शुरू करें</button>
+              <button type="button" class="btn-secondary" id="btnQuickBattle">सीधा बैटल</button>
+            </div>
+          </div>
+          <div class="title-mascot-wrap">
+            <img id="titleMascot" class="title-mascot" alt="Pikachu smiling and waving" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. OVERWORLD SCENE ================= -->
+      <section class="scene" id="sceneOverworld" aria-label="Route 1 Overworld">
+        <img id="bgOverworld" class="scene-bg" alt="Route 1 painted anime world map" />
+
+        <!-- Top-left HUD -->
+        <div class="ow-hud-left">
+          <div class="ow-banner">
+            <span id="owRouteLabel">रूट 1 · विरिडियन मैदान</span>
+            <span class="ow-stat-chip" id="owCaughtLabel">पकड़े: 1/7</span>
+            <span class="ow-stat-chip" id="owRivalLabel">⚔ राइवल</span>
+          </div>
+          <div class="ow-party-strip" id="owPartyStrip" aria-label="Your Pokémon team"></div>
+        </div>
+
+        <!-- World Entities (click/tap anywhere to walk!) -->
+        <div class="world-entities" id="owWorldEntities">
+          <div class="heal-pulse" id="owHealPulse"></div>
+
+          <button type="button" class="world-label-pin pin-heal" id="owHealPin">✚ हील करें</button>
+          <button type="button" class="world-label-pin pin-rival" id="owRivalPin">⚔ चैलेंज!</button>
+
+          <div class="ow-entity" id="owRival">
+            <div class="ow-shadow"></div>
+            <div class="ow-trainer-body flip" id="owRivalBody"></div>
+          </div>
+
+          <div class="ow-entity" id="owPikachu">
+            <div class="ow-shadow"></div>
+            <img id="owPikachuImg" class="ow-pikachu-img" alt="Partner Pikachu following" />
+          </div>
+
+          <div class="ow-entity" id="owPlayer">
+            <div class="ow-shadow"></div>
+            <div class="ow-trainer-body" id="owPlayerBody"></div>
+          </div>
+        </div>
+
+        <!-- Touch D-Pad for mobile / coarse pointer -->
+        <div class="touch-pad" id="touchPad" role="group" aria-label="Directional movement controls">
+          <div></div>
+          <button type="button" class="dpad-btn" data-key="ArrowUp" aria-label="Move up">▲</button>
+          <div></div>
+          <button type="button" class="dpad-btn" data-key="ArrowLeft" aria-label="Move left">◀</button>
+          <button type="button" class="dpad-btn" id="touchActionBtn" aria-label="Interact">●</button>
+          <button type="button" class="dpad-btn" data-key="ArrowRight" aria-label="Move right">▶</button>
+          <div></div>
+          <button type="button" class="dpad-btn" data-key="ArrowDown" aria-label="Move down">▼</button>
+          <div></div>
+        </div>
+
+        <!-- Bottom bar toast & keyboard hint -->
+        <div class="ow-bottom-bar">
+          <div class="ow-toast" id="owToast" role="status" aria-live="polite"></div>
+          <div class="ow-hint-pill" id="owControlsHint">चलें: WASD / तीर / टैप · इंटरैक्ट: E / Space</div>
+        </div>
+      </section>
+
+      <!-- ================= 3. ANIME BATTLE SCENE ================= -->
+      <section class="scene" id="sceneBattle" aria-label="Pokémon Battle Arena">
+        <img id="battleBg" class="scene-bg" alt="" />
+
+        <div class="battle-arena-layer">
+          <!-- Trainer silhouettes for dramatic intro -->
+          <div class="battle-trainer-actor player" id="battlePlayerTrainer"></div>
+          <div class="battle-trainer-actor enemy" id="battleRivalTrainer"></div>
+
+          <!-- Enemy Pokémon -->
+          <div class="battle-spot enemy" id="enemySpot">
+            <div class="battle-shadow"></div>
+            <img id="enemySprite" class="battle-sprite idle-e" alt="Opponent Pokémon" />
+          </div>
+
+          <!-- Player Pokémon -->
+          <div class="battle-spot player" id="playerSpot">
+            <div class="battle-shadow"></div>
+            <img id="playerSprite" class="battle-sprite idle-p" alt="Partner Pokémon" />
+          </div>
+
+          <!-- Flying Poké Ball for Catch Animation -->
+          <div class="catch-ball" id="catchBall"></div>
+        </div>
+
+        <!-- Enemy Status Card -->
+        <div class="status-card enemy" id="enemyStatusCard">
+          <div class="status-top">
+            <div class="status-name-wrap">
+              <span class="status-name" id="enemyName">Charmander</span>
+              <span class="type-badge" id="enemyType">FIRE</span>
+            </div>
+            <span class="status-lv" id="enemyLv">Lv.8</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="enemyHpFill"></div></div>
+          <div class="status-bottom">
+            <span>HP</span>
+            <span id="enemyHpText">74 / 74</span>
+          </div>
+          <div class="rival-balls-row" id="rivalBallsRow" style="display:none"></div>
+        </div>
+
+        <!-- Player Status Card -->
+        <div class="status-card player" id="playerStatusCard">
+          <div class="status-top">
+            <div class="status-name-wrap">
+              <span class="status-name" id="playerName">Pikachu</span>
+              <span class="type-badge" id="playerType">ELECTRIC</span>
+            </div>
+            <span class="status-lv" id="playerLv">Lv.9</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="playerHpFill"></div></div>
+          <div class="status-bottom">
+            <span>HP</span>
+            <span id="playerHpText">90 / 90</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" id="playerXpFill"></div></div>
+        </div>
+
+        <!-- Dramatic Anime Move Cut-In Banner -->
+        <div class="anime-cutin" id="animeCutin" aria-hidden="true">
+          <img id="cutinImg" class="cutin-mon-img" alt="" />
+          <span class="cutin-title" id="cutinTitle">थंडरबोल्ट!</span>
+        </div>
+
+        <!-- Floating Damage / Super Effective Callout -->
+        <div class="battle-callout" id="battleCallout" aria-live="polite"></div>
+
+        <!-- Bottom GBA-Style Anime Command Console -->
+        <div class="battle-console">
+          <div class="battle-textbox" id="battleTextbox" role="status" aria-live="polite"></div>
+          <div class="battle-actions" id="battleActions"></div>
+        </div>
+      </section>
+
+      <!-- Shared VFX Canvas (Lightning, Flames, Water, Razor Leaf, Petals, Smoke, Confetti) -->
+      <canvas id="vfxCanvas" aria-hidden="true"></canvas>
+
+      <!-- Iris/Flash Scene Transition Wipe -->
+      <div class="transition-wipe" id="transitionWipe" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <!-- Native accessible dialog for Party overview / Champion Victory -->
+  <dialog id="infoDialog" class="anime-dialog" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle">आपकी टीम</h2>
+      <button type="button" class="pill-btn" id="modalCloseBtn">वापस</button>
+    </div>
+    <div id="modalBody"></div>
+    <div id="modalActions" style="display:flex;gap:0.7rem;justify-content:center;flex-wrap:wrap;margin-top:0.8rem"></div>
+  </dialog>
+
+  <script src="src/audio.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/sprites_svg.js"></script>
+  <script src="src/vfx.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
