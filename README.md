@@ -2,11 +2,13 @@
 
 Crystal-clear 2D cel-shaded anime style RPG inspired by classic GBA Pokémon gameplay — **zero pixel art!**
 
-## Direct Downloads (GitHub Release v2.1)
-Go to the [Releases page](https://github.com/ia8859323-lgtm/lets-go-pikachu-anime/releases/tag/v2.1-anime-remastered):
-- **Android APK (Native Java 60 FPS `SurfaceView`, zero HTML/WebView):** `LetsGoPikachu-Anime-Remastered.apk`
-- **Python / PC Game (`pygame`):** `LetsGoPikachu-Anime-Remastered-Python.zip`
-- **Offline Browser Edition (Single HTML):** `LetsGoPikachu-Anime-Edition.html`
+## Direct HTTPS Download Links
+- **Android APK (`2.5 MB` — 100% Native Java 60 FPS `SurfaceView`, zero HTML/WebView, Android 7.0–15):**
+  [Download LetsGoPikachu-Anime-Remastered.apk](https://github.com/ia8859323-lgtm/lets-go-pikachu-anime/raw/main/downloads/LetsGoPikachu-Anime-Remastered.apk)
+- **Python / PC Edition (`2.5 MB` — `pygame`):**
+  [Download LetsGoPikachu-Anime-Remastered-Python.zip](https://github.com/ia8859323-lgtm/lets-go-pikachu-anime/raw/main/downloads/LetsGoPikachu-Anime-Remastered-Python.zip)
+- **Offline Web Edition (`1.5 MB` — Single HTML File):**
+  [Download LetsGoPikachu-Anime-Edition.html](https://github.com/ia8859323-lgtm/lets-go-pikachu-anime/raw/main/downloads/LetsGoPikachu-Anime-Edition.html)
 
 ## Features
 - **4 Connected Anime Maps (Full Story Mode):** Pallet Hill → Route 1 Meadow → Viridian Forest → Grand Anime Stadium
@@ -15,4 +17,4 @@ Go to the [Releases page](https://github.com/ia8859323-lgtm/lets-go-pikachu-anim
 - **Classic GBA Turn-Based Battle Engine:** 23 moves, `×1.8` type advantages, anime cut-ins, Pokéball catch arc & wobbles, XP/leveling, 6-Pokémon party switcher, Poké Center, Poké Mart, Champion Hall of Fame
 - **Bilingual Hindi & English (`हिं / EN`)** + Procedural Audio + Save/Load
 
-> Note: Original standalone remastered fan-style game; does not include or modify copyrighted Nintendo `.gba` ROMs.
+> Note: Original standalone remastered game; does not include or modify copyrighted Nintendo `.gba` ROMs.
